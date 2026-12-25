@@ -16,8 +16,8 @@ Osnova školy zahrnuje výuku principů zacházení se zbraní, vzdáleností a 
 - [Bōjutsu](#bōjutsu)
   - [Tachi Ai Bō Seiho](#tachi-ai-bō-seiho) - 13 technik s holí proti meči
   - [Bō Ai Bō Seiho](#bō-ai-bō-seiho) - 7 technik s holí proti holi
-- Aikuchi roppo - 6 technik s nožem/zápas
-- Jitte to jutsu - 5 technik s jutte proti meči
+- **Jitte to jutsu** - 5 technik s jutte proti meči
+- **Aikuchi roppo** - 6 technik s nožem/zápas
 
 ## Kenjutsu
 
@@ -57,7 +57,7 @@ Osnova školy zahrnuje výuku principů zacházení se zbraní, vzdáleností a 
 1. Chudan
 2. Jodan
 3. Gedan
-4. Hidari Waki Ggamae
+4. Hidari Waki Gamae
 5. Migi Waki Gamae
 
 </div>

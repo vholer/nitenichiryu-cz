@@ -472,141 +472,172 @@ a {
   box-shadow: var(--nnr-shadow);
 }
 
-@mixin timeline($dot-size: 0.75rem) {
-  position: relative;
+// Marker in its own right-aligned column, divided from the text by a thin rule.
+@mixin ruled-list($marker, $col: 1.75rem) {
   list-style: none;
-  padding-left: 1.75rem;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0.5rem;
-    bottom: 0.5rem;
-    left: calc(#{$dot-size} / 2 - 0.5px);
-    width: 1px;
-    background: var(--nnr-line);
-  }
+  padding-left: 0;
 
   > li {
     position: relative;
     margin: 0;
-    padding: 0.125rem 0;
+    padding: 0.0625rem 0 0.0625rem calc(#{$col} + 0.875rem);
+    line-height: 1.4;
 
     &::before {
+      content: $marker;
+      position: absolute;
+      left: 0;
+      top: 0.0625rem;
+      width: $col;
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--nnr-accent);
+    }
+
+    &::after {
       content: "";
       position: absolute;
-      left: calc(-1.75rem);
-      top: calc(0.125rem + 0.75em - #{$dot-size} / 2);
-      width: $dot-size;
-      height: $dot-size;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid var(--nnr-accent);
+      left: calc(#{$col} + 0.4375rem);
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--nnr-line);
     }
   }
 }
 
-// Dojo: each "### name" + list becomes a card --------------------------------
+// For ruled-list(none, $col): a leading **bold** word sits in the left column.
+@mixin ruled-list-lead($col) {
+  > li > strong:first-child {
+    position: absolute;
+    left: 0;
+    top: 0.0625rem;
+    width: $col;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Dojo: plain heading over a ruled list, labels in the left column -------------
 
 .page-dojo .page-content {
+  $label-col: 4.75rem;
+
   > h3 {
-    @include card-box;
-    margin: 1.5rem 0 0;
-    padding: 1.5rem 1.75rem 0.5rem;
-    border-bottom: 0;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-    box-shadow: none;
-
-    // Replaces the theme's anchor-offset ::before (scroll-margin does that job here)
-    scroll-margin-top: 6rem;
-
-    &::before {
-      content: "";
-      display: block;
-      width: 2.5rem;
-      height: 3px !important; // beats the theme's !important anchor offset
-      margin: 0 0 1rem !important;
-      border-radius: 3px;
-      background: var(--nnr-accent);
-    }
+    margin: 2.5rem 0 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--nnr-line);
   }
 
   > h3 + ul {
-    @include card-box;
-    margin-bottom: 0;
-    padding: 0 1.75rem 1.5rem;
-    border-top: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-    list-style: none;
+    @include ruled-list(none, $label-col);
+    @include ruled-list-lead($label-col);
+    margin: 0 0 1rem;
 
-    li:last-child {
-      margin-top: 0.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--nnr-line);
+    > li > strong:first-child {
+      font-weight: 500;
+      color: var(--nnr-muted);
     }
   }
 }
 
-// Lineage: numbered timeline ----------------------------------------------------
+// Lineage: numbers in a column, divided by a thin rule ---------------------------
 
 .page-linie .page-content > ol {
-  @include timeline(1.75rem);
+  @include ruled-list(counter(soke) ".");
   counter-reset: soke;
-  padding-left: 2.75rem;
   margin: 2rem 0;
-
-  &::before {
-    left: 0.875rem;
-  }
 
   > li {
     counter-increment: soke;
-    padding: 0.25rem 0;
-
-    &::before {
-      content: counter(soke);
-      left: -2.75rem;
-      top: calc(0.25rem + 0.75em - 0.875rem);
-      display: grid;
-      place-items: center;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--nnr-accent);
-      border-width: 1px;
-      border-color: rgba($link-color, 0.35);
-    }
-
-    &:first-child::before,
-    &:last-child::before {
-      background: var(--nnr-accent);
-      border-color: var(--nnr-accent);
-      color: #fff;
-    }
   }
 }
 
-// Seminars: timeline ----------------------------------------------------------
+// Seminars: same ruled list as lineage/techniques, year in the left column -----
 
 .page-seminare .page-content > ul {
-  @include timeline;
-  margin: 1.25rem 0 2rem;
+  $year-col: 2.75rem;
 
-  > li:first-child::before {
-    background: var(--nnr-accent);
-  }
+  @include ruled-list(none, $year-col);
+  @include ruled-list-lead($year-col); // **2025** moves into the left column
+  margin: 1.25rem 0 2rem;
 }
 
 // Techniques: overview + compact numbered grids ----------------------------------
 
 .page-seiho .page-content {
+  // Overview: a tree, seiho hanging off their group with connector lines
   > ul:first-of-type {
-    @include card-box;
-    padding: 1.5rem 1.75rem 1.5rem 2.75rem;
-    box-shadow: none;
-    background: linear-gradient(180deg, var(--nnr-accent-soft), rgba(255, 255, 255, 0) 80%);
+    list-style: none;
+    margin: 1.5rem 0 2rem;
+    padding: 0 0 1.5rem;
+    border-bottom: 1px solid var(--nnr-line); // divides summary from the technique lists
+
+    > li {
+      position: relative;
+      margin: 0 0 0.5rem;
+      padding-left: 1.125rem;
+      line-height: 1.4;
+
+      // dot in front of each group, in the text colour
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: calc(0.7em - 0.25rem);
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      // only group names are bold, not their descriptions
+      > a,
+      > strong {
+        font-weight: 700;
+      }
+
+      > ul {
+        list-style: none;
+        margin: 0.25rem 0 0 -0.875rem; // trunk lines up under the dot
+        padding: 0;
+
+        > li {
+          position: relative;
+          margin: 0;
+          padding: 0.0625rem 0 0.0625rem 1.25rem;
+
+          // vertical trunk
+          &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--nnr-line);
+          }
+
+          // branch to the item
+          &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: calc(0.0625rem + 0.7em);
+            width: 0.875rem;
+            height: 1px;
+            background: var(--nnr-line);
+          }
+
+          // last item ends the trunk in an elbow
+          &:last-child::before {
+            bottom: auto;
+            height: calc(0.0625rem + 0.7em);
+          }
+        }
+      }
+    }
   }
 
   // Parts of each discipline side by side (stacked on phones)
@@ -628,30 +659,13 @@ a {
     scroll-margin-top: 6rem;
   }
 
-  // One technique per line, numbered
+  // One technique per line, numbered (same ruled list as lineage/seminars)
   ol {
-    padding: 0;
-    list-style: none;
+    @include ruled-list(counter(kata) ".", 1.5rem);
     counter-reset: kata;
 
     > li {
       counter-increment: kata;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.125rem 0;
-      line-height: 1.35;
-
-      &::before {
-        content: counter(kata);
-        flex: none;
-        width: 1.25rem;
-        font-size: 0.8125rem;
-        font-weight: 700;
-        color: var(--nnr-accent);
-        font-variant-numeric: tabular-nums;
-      }
     }
   }
 }

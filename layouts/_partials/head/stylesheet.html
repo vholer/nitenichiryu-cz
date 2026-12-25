@@ -1,0 +1,22 @@
+{{- /* Override of @thulite/core 1.x stylesheet partial: libsass was removed
+  in Hugo v0.170.0, so transpile with Dart Sass (needs the `sass` binary on PATH).
+  Mirrors @thulite/core 2.x; drop this file once upgraded. */ -}}
+{{ with resources.Get "scss/app.scss" -}}
+  {{ $opts := dict
+    "targetPath" "main.css"
+    "enableSourceMap" hugo.IsDevelopment
+    "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
+    "transpiler" "dartsass"
+    "includePaths" (slice "node_modules")
+  -}}
+  {{ with . | css.Sass $opts -}}
+    {{ if hugo.IsDevelopment -}}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{ else -}}
+      {{ with . | postCSS (dict "config" "config/postcss.config.js") | fingerprint "sha512" | resources.PostProcess -}}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+      {{ end -}}
+    {{ end -}}
+  {{ end -}}
+{{ end -}}
+<noscript><style>img.lazyload { display: none; }</style></noscript>

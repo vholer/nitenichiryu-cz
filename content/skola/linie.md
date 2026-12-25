@@ -9,7 +9,7 @@ toc: false
 
 Nejvyšší představitel školy, *sōke*, je zodpovědný za její vedení, reprezentaci a zachování tradice. Linie těchto velmistrů je po staletí nepřerušená a sahá až k samotnému Miyamoto Musashimu. Titul není dědičný, uděluje jej sōke svému nejpokročilejšímu žákovi, který po něm funkci přebírá.
 
-1. [Miyamoto Musashi Fujiwara no Genshin](/skola/musashi) (1584-1645), zakladatel školy
+1. **[Miyamoto Musashi Fujiwara no Genshin](/skola/musashi)** (1584-1645), zakladatel školy
 2. Terao Kyumanosuke Nobuyuki (1621-1688)
 3. Terao Kyoemon Katsuyuki (1673-1747)
 4. Yoshida Josetsu Masahiro (1713-1747)
@@ -20,7 +20,7 @@ Nejvyšší představitel školy, *sōke*, je zodpovědný za její vedení, rep
 9. Kiyonaga Tadanao Masazane (1919-1976)
 10. Imai Masayuki Nobukatsu (1915-2006)
 11. Iwami Toshio Harukatsu (1948)
-12. Kajiya Takanori (1957), stávající sōke
+12. **Kajiya Takanori** (1957), stávající sōke
 
 ## Kajiya Takanori (12. sōke)
 
