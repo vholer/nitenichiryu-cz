@@ -75,7 +75,7 @@ Osnova školy zahrnuje výuku principů zacházení se zbraní, vzdáleností a 
 3. Maki Bo
 4. Mojiki Bo
 5. Monomi Bo
-6. Kasa Hazushi
+6. Kasa Hazushi Bo
 7. In no Karami Bo
 8. Yo no Karami Bo
 9. Jodan Bo
@@ -92,7 +92,7 @@ Osnova školy zahrnuje výuku principů zacházení se zbraní, vzdáleností a 
 1. Okoshi Bo
 2. Osae Bo
 3. Uke Bo
-4. Iwakomi Bo
+4. Iwa Komi Bo
 5. Hidari Bo
 6. Migi Bo
 7. Tomi Ai Bo
