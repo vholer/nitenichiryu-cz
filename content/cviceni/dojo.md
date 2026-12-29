@@ -14,7 +14,7 @@ Studiu Hyohō Niten Ichi-ryū se v České republice věnují:
 - **místo** Brno
 - **tréninky** pondělí (19:00–21:00)
 - **kontakt** [info.brno@kensei-dojo.com](mailto:info.brno@kensei-dojo.com)
-- **odkazy** [Facebook](https://www.facebook.com/kensei.dojo.brno), [web](http://www.kensei-dojo.com/), [přihlašování na tréninky](http://www.kensei.banda.cz/)
+- **odkazy** [Facebook](https://www.facebook.com/kensei.dojo.brno), [web](http://www.kensei-dojo.com/), [přihlašování na tréninky](https://kensei.superbanda.cz/)
 
 ### Kōryūkai
 
