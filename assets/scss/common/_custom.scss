@@ -222,27 +222,53 @@ a {
 
 .btn {
   font-weight: 500;
-  transition: transform 0.2s var(--nnr-ease), box-shadow 0.2s var(--nnr-ease), background-color 0.2s, color 0.2s;
+  transition: transform 0.2s var(--nnr-ease), box-shadow 0.2s var(--nnr-ease), background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .btn-lg {
-  padding: 0.75rem 1.75rem;
-  font-size: 1.0625rem;
+  padding: 0.875rem 1.75rem;
+  font-size: 1rem;
 }
 
-.btn-primary {
-  box-shadow: 0 8px 20px rgba($link-color, 0.25);
-
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba($link-color, 0.32);
-  }
-}
-
+// Flat buttons, rounded like the prev/next page navigation cards
 .hero-actions .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  min-height: 3.25rem;
+  border-width: 1px;
+  border-radius: var(--nnr-radius);
+  letter-spacing: 0.02em;
+  box-shadow: none;
+
+  // Same hover as the prev/next page cards: lift and a soft red shadow,
+  // no colour swap
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: var(--nnr-shadow-hover);
+  }
+}
+
+.hero-actions .btn-primary {
+  --bs-btn-bg: var(--nnr-accent);
+  --bs-btn-border-color: var(--nnr-accent);
+  --bs-btn-hover-bg: var(--nnr-accent);
+  --bs-btn-hover-border-color: var(--nnr-accent);
+  --bs-btn-active-bg: #{$link-hover-color};
+  --bs-btn-active-border-color: #{$link-hover-color};
+}
+
+.hero-actions .btn-outline-dark {
+  --bs-btn-color: var(--nnr-ink);
+  --bs-btn-border-color: var(--nnr-ink);
+  --bs-btn-bg: rgba(255, 255, 255, 0.6);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: var(--nnr-accent);
+  --bs-btn-hover-color: var(--nnr-ink);
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-border-color: var(--nnr-accent);
+  --bs-btn-active-color: var(--nnr-ink);
 }
 
 .content .btn .svg-inline {
